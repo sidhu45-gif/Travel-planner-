@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Planner - Plan Your Perfect Journey</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Intro Section -->
+    <section id="intro-section" class="intro-section active">
+        <div class="intro-overlay"></div>
+        <div class="intro-content">
+            <div class="animated-elements">
+                <div class="plane">✈️</div>
+                <div class="cloud cloud1">☁️</div>
+                <div class="cloud cloud2">☁️</div>
+                <div class="cloud cloud3">☁️</div>
+            </div>
+            <h1 class="intro-title">Welcome to Travel Planner</h1>
+            <p class="intro-subtitle">Your Journey Begins Here</p>
+            <p class="intro-description">Plan your perfect trip with our comprehensive travel planning tool. Choose destinations, set budgets, select transport modes, and get personalized itineraries tailored just for you.</p>
+            <button class="start-btn" onclick="startPlanning()">
+                <span>Start Planning Your Trip</span>
+                <span class="arrow">→</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Main Planning Section -->
+    <section id="planning-section" class="planning-section">
+        <!-- Navigation Bar -->
+        <nav class="navbar">
+            <div class="nav-brand">
+                <span class="logo">✈️ Travel Planner</span>
+            </div>
+            <div class="nav-links">
+                <a href="#planner">Plan Trip</a>
+                <a href="#destinations">Destinations</a>
+                <a href="#my-plan">My Plan</a>
+            </div>
+        </nav>
+
+        <div class="container">
+            <!-- Hero Section -->
+            <div class="hero-section">
+                <h1>Plan Your Dream Vacation</h1>
+                <p>Customize every detail of your perfect trip</p>
+            </div>
+
+            <!-- Planning Form -->
+            <div class="planner-form">
+                <div class="form-card">
+                    <h2>Trip Details</h2>
+                    
+                    <div class="form-grid">
+                        <!-- Destination Selection with Search -->
+                        <div class="form-group full-width">
+                            <label for="destination-search">
+                                <span class="icon">📍</span>
+                                Search & Choose Your Destination
+                            </label>
+                            <div class="search-container">
+                                <input 
+                                    type="text" 
+                                    id="destination-search" 
+                                    placeholder="Type to search destinations (e.g., Paris, Tokyo, Bali, Mumbai, London)..." 
+                                    autocomplete="off"
+                                    oninput="searchDestinations()"
+                                    onfocus="showDestinationList()"
+                                >
+                                <span class="search-icon">🔍</span>
+                                <div id="destination-list" class="destination-dropdown"></div>
+                            </div>
+                            <input type="hidden" id="destination" required>
+                            <div id="selected-destination" class="selected-destination"></div>
+                        </div>
+
+                        <!-- Start Date -->
+                        <div class="form-group">
+                            <label for="start-date">
+                                <span class="icon">📅</span>
+                                Start Date
+                            </label>
+                            <input type="date" id="start-date" required>
+                        </div>
+
+                        <!-- Number of Days -->
+                        <div class="form-group">
+                            <label for="days">
+                                <span class="icon">⏱️</span>
+                                Number of Days
+                            </label>
+                            <input type="number" id="days" min="1" max="30" value="5" required>
+                        </div>
+
+                        <!-- Number of People -->
+                        <div class="form-group">
+                            <label for="people">
+                                <span class="icon">👥</span>
+                                Number of Travelers
+                            </label>
+                            <input type="number" id="people" min="1" max="20" value="2" required>
+                        </div>
+
+                        <!-- Budget Selection -->
+                        <div class="form-group">
+                            <label for="budget">
+                                <span class="icon">💰</span>
+                                Budget Range (per person)
+                            </label>
+                            <select id="budget" required>
+                                <option value="">Select budget</option>
+                                <option value="economy">Economy (₹10,000 - ₹30,000)</option>
+                                <option value="standard">Standard (₹30,000 - ₹60,000)</option>
+                                <option value="comfort">Comfort (₹60,000 - ₹1,00,000)</option>
+                                <option value="luxury">Luxury (₹1,00,000+)</option>
+                            </select>
+                        </div>
+
+                        <!-- Transport Mode -->
+                        <div class="form-group full-width">
+                            <label>
+                                <span class="icon">🚗</span>
+                                Travel By
+                            </label>
+                            <div class="transport-options">
+                                <div class="transport-item">
+                                    <input type="radio" id="plane" name="transport" value="plane">
+                                    <label for="plane">
+                                        <span class="transport-icon">✈️</span>
+                                        <span>Plane</span>
+                                    </label>
+                                </div>
+                                <div class="transport-item">
+                                    <input type="radio" id="train" name="transport" value="train">
+                                    <label for="train">
+                                        <span class="transport-icon">🚂</span>
+                                        <span>Train</span>
+                                    </label>
+                                </div>
+                                <div class="transport-item">
+                                    <input type="radio" id="bus" name="transport" value="bus">
+                                    <label for="bus">
+                                        <span class="transport-icon">🚌</span>
+                                        <span>Bus</span>
+                                    </label>
+                                </div>
+                                <div class="transport-item">
+                                    <input type="radio" id="car" name="transport" value="car">
+                                    <label for="car">
+                                        <span class="transport-icon">🚗</span>
+                                        <span>Car</span>
+                                    </label>
+                                </div>
+                                <div class="transport-item">
+                                    <input type="radio" id="bike" name="transport" value="bike">
+                                    <label for="bike">
+                                        <span class="transport-icon">🏍️</span>
+                                        <span>Bike</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Accommodation Type -->
+                        <div class="form-group">
+                            <label for="accommodation">
+                                <span class="icon">🏨</span>
+                                Accommodation
+                            </label>
+                            <select id="accommodation" required>
+                                <option value="">Select type</option>
+                                <option value="hostel">Hostel</option>
+                                <option value="budget-hotel">Budget Hotel</option>
+                                <option value="3star">3-Star Hotel</option>
+                                <option value="4star">4-Star Hotel</option>
+                                <option value="5star">5-Star Hotel</option>
+                                <option value="resort">Resort</option>
+                                <option value="villa">Private Villa</option>
+                            </select>
+                        </div>
+
+                        <!-- Trip Type -->
+                        <div class="form-group">
+                            <label for="trip-type">
+                                <span class="icon">🎯</span>
+                                Trip Type
+                            </label>
+                            <select id="trip-type" required>
+                                <option value="">Select type</option>
+                                <option value="adventure">Adventure</option>
+                                <option value="relaxation">Relaxation</option>
+                                <option value="cultural">Cultural</option>
+                                <option value="family">Family Fun</option>
+                                <option value="romantic">Romantic</option>
+                                <option value="business">Business</option>
+                            </select>
+                        </div>
+
+                        <!-- Meal Preference -->
+                        <div class="form-group">
+                            <label for="meals">
+                                <span class="icon">🍽️</span>
+                                Meal Plan
+                            </label>
+                            <select id="meals" required>
+                                <option value="">Select plan</option>
+                                <option value="none">Self-arranged</option>
+                                <option value="breakfast">Breakfast Only</option>
+                                <option value="half-board">Half Board (B+D)</option>
+                                <option value="full-board">Full Board (B+L+D)</option>
+                                <option value="all-inclusive">All Inclusive</option>
+                            </select>
+                        </div>
+
+                        <!-- Activities -->
+                        <div class="form-group full-width">
+                            <label>
+                                <span class="icon">🎪</span>
+                                Activities Interested In
+                            </label>
+                            <div class="activities-options">
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="activities" value="sightseeing">
+                                    <span>Sightseeing</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="activities" value="shopping">
+                                    <span>Shopping</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="activities" value="adventure">
+                                    <span>Adventure Sports</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="activities" value="beach">
+                                    <span>Beach Activities</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="activities" value="nightlife">
+                                    <span>Nightlife</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="activities" value="food">
+                                    <span>Food Tours</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="generate-btn" onclick="generatePlan()">
+                        <span>Generate Travel Plan</span>
+                        <span class="btn-icon">🗺️</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div id="results-section" class="results-section" style="display: none;">
+                <div class="results-card">
+                    <h2>Your Personalized Travel Plan</h2>
+                    
+                    <!-- Budget Summary -->
+                    <div class="budget-summary">
+                        <h3>Budget Breakdown</h3>
+                        <div id="budget-details" class="budget-details"></div>
+                    </div>
+
+                    <!-- Itinerary -->
+                    <div class="itinerary-section">
+                        <h3>Day-by-Day Itinerary</h3>
+                        <div id="itinerary-details" class="itinerary-details"></div>
+                    </div>
+
+                    <!-- Destination Info -->
+                    <div class="destination-info">
+                        <h3>About Your Destination</h3>
+                        <div id="destination-info" class="destination-content"></div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="action-buttons">
+                        <button class="btn-secondary" onclick="downloadPlan()">
+                            📥 Download Plan
+                        </button>
+                        <button class="btn-secondary" onclick="sharePlan()">
+                            📤 Share Plan
+                        </button>
+                        <button class="btn-primary" onclick="resetForm()">
+                            🔄 Plan Another Trip
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p>&copy; 2024 Travel Planner by <strong>Pottabathini Sidhu</strong>. Your journey, our passion.</p>
+                <div class="social-links">
+                    <a href="#">Facebook</a>
+                    <a href="#">Instagram</a>
+                    <a href="#">Twitter</a>
+                </div>
+            </div>
+        </footer>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
